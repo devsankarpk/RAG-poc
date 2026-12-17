@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-rag"
+version = "0.1.0"
+description = "Clinical Knowledge Base RAG prototype (City General Hospital)"
+requires-python = ">=3.10"
+dependencies = [
+  "langchain>=1.0",
+  "langchain-core>=1.0",
+  "langchain-openai>=1.0",
+  "langchain-chroma>=1.0",
+  "langchain-experimental>=0.4",
+  "langchain-text-splitters>=1.0",
+  "chromadb>=1.0",
+  "python-docx>=1.1",
+  "rank-bm25>=0.2.2",
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
